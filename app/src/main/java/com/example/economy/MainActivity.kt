@@ -47,6 +47,7 @@ import com.github.tehras.charts.bar.renderer.label.SimpleValueDrawer
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import java.text.NumberFormat
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -216,15 +217,15 @@ fun MonthNavigation(
     }
 }
 
-
-
-
 @Composable
+//Grafico
 fun Graphic(){
     Box(
         modifier = Modifier
             .background(color = colorResource(id = R.color.fondo_box))
+            .border(width = 0.1.dp, color = Color.Black, shape = RoundedCornerShape(8.dp))
             .width(350.dp)
+            .height(420.dp)
             .padding(15.dp)
     ){
         Row(
@@ -258,7 +259,7 @@ fun Graphic(){
     }
 }
 
-//Clase para generar datos ficticios
+//Clase para generar datos ficticios en el grafico de barra
 class Datos(
     var label: String,
     var value: Float
@@ -297,13 +298,111 @@ fun Barras() {
             bars=barras
         ),
         modifier = Modifier
-            .padding(horizontal = 0.dp, vertical = 80.dp)
+            .padding(top = 80.dp)
             .height(300.dp),
         labelDrawer = SimpleValueDrawer(
             drawLocation = SimpleValueDrawer.DrawLocation.XAxis
         )
     )
 }
+
+@Composable
+//Ingresos y gastos
+fun IncomeAndExpenses() {
+    var ingresos:Float = 3000f // Se crea una variable momentanea
+
+    val format = NumberFormat.getNumberInstance(Locale("es", "CL"))// Se declara el tipo de formateo
+    val ingresosFormateados = format.format(ingresos.toInt())// Se convierte en Int para quitar el .0
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp)
+            .background(Color.White),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        // Caja izquierda
+        Column(
+            modifier = Modifier
+                .background(colorResource(id = R.color.fondo_box))
+                .border(width = 0.1.dp, color = Color.Black, shape = RoundedCornerShape(8.dp))
+                .padding(20.dp)
+                .width(110.dp)
+        ) {
+            Row {
+                Icon(
+                    modifier = Modifier.size(16.dp),
+                    painter = painterResource(id = R.drawable.ico_graphic),
+                    contentDescription = "Mi icono gráfico",
+                    tint = Color.Unspecified
+                )
+                Text(
+                    text = " Ingresos"
+                )
+            }
+
+            Box{
+                Text(
+                    fontSize = 20.sp,
+                    text = ingresosFormateados
+
+                )
+            }
+
+        }
+
+        // Caja derecha
+        Column(
+            modifier = Modifier
+                .background(colorResource(id = R.color.fondo_box))
+                .border(width = 0.1.dp, color = Color.Black, shape = RoundedCornerShape(8.dp))
+                .padding(20.dp)
+                .width(110.dp)
+        ) {
+            Row {
+                Text(
+                    text = "$  "
+                )
+                Text(
+
+                    text = "Gastos"
+                )
+            }
+            Row{
+
+                Text(
+                    fontSize = 20.sp,
+                    text = ingresosFormateados
+                )
+            }
+
+        }
+    }
+}
+
+@Composable
+//Balance Neto del Mes
+fun NetBalanceOfTheMonth (){
+    Column(
+        modifier = Modifier
+            .background(colorResource(id = R.color.fondo_box))
+            .padding(20.dp)
+    ) {
+        Text(
+            text = "Balance Neto del Mes",
+            Modifier.padding(start = 25.dp)
+        )
+        Text(
+            text = "(Ingresos - Gastos - Facturas)",
+
+        )
+        Text(
+            text = "$ 28.350",
+            Modifier.padding(start = 65.dp, top = 10.dp)
+        )
+    }
+}
+
 
 @Preview(showBackground = true)
 @Composable
@@ -337,6 +436,10 @@ fun App (){
             Spacer(modifier = Modifier.height(20.dp))
             //SaveMonthButton (onClick = {/* Logica para guardar el mes*/})
             Graphic()
+            Spacer(modifier = Modifier.height(20.dp))
+            IncomeAndExpenses()
+            Spacer(modifier = Modifier.height(20.dp))
+            NetBalanceOfTheMonth()
         }
     }
 }
